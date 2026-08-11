@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campeonato de Fútbol 2026</title>
+
+    <style>
+
+        /* =========================
+           CONFIGURACIÓN GENERAL
+        ========================= */
+
+        *{
+            box-sizing: border-box;
+        }
+
+        body{
+            margin: 0;
+            padding: 1%;
+            background-color: white;
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* =========================
+           ENCABEZADO
+        ========================= */
+
+        .Contenedor{
+
+            background-color: rgb(18, 102, 22);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 40px;
+
+            height: 40vh;
+
+            min-height: 250px;
+
+            margin-bottom: 20px;
+
+            padding: 10px;
+
+            box-sizing: border-box;
+
+        }
+
+
+        /* =========================
+           LOGO Y BALÓN
+        ========================= */
+
+        .imagen{
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .imagen img{
+
+            object-fit: contain;
+
+            max-width: 100%;
+
+        }
+
+
+        /* =========================
+           TEXTO DEL ENCABEZADO
+        ========================= */
+
+        .texto{
+
+            text-align: center;
+
+            color: white;
+
+            max-width: 900px;
+
+        }
+
+
+        .texto h1{
+
+            font-size: 40px;
+
+            margin: 15px;
+
+        }
+
+
+        .texto h2{
+
+            font-size: 34px;
+
+            margin: 15px;
+
+        }
+
+
+        /* =========================
+           CARRUSEL
+        ========================= */
+
+        .carrusel{
+
+            width: 100%;
+
+            margin: auto;
+
+            overflow: hidden;
+
+            background-color: rgb(18, 102, 22);
+
+            padding: 25px;
+
+            box-sizing: border-box;
+
+        }
+
+
+        /* CONTENEDOR DE LAS FOTOS */
+
+        .carrusel-contenedor{
+
+            display: flex;
+
+            width: max-content;
+
+            animation: mover 45s linear infinite;
+
+        }
+
+
+        /* =========================
+           CADA FOTO
+        ========================= */
+
+        .imagenfut{
+
+            width: 400px;
+
+            height: 350px;
+
+            flex-shrink: 0;
+
+            margin-right: 20px;
+
+        }
+
+
+        .imagenfut img{
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+
+            border: 4px solid white;
+
+            box-shadow: 0px 0px 15px rgba(255,255,255,0.8);
+
+            transition: transform 0.4s;
+
+        }
+
+
+        /* =========================
+           ANIMACIÓN DEL CARRUSEL
+        ========================= */
+
+        @keyframes mover{
+
+            from{
+
+                transform: translateX(0);
+
+            }
+
+            to{
+
+                transform: translateX(-50%);
+
+            }
+
+        }
+
+
+        /* =========================
+           EFECTO AL PASAR EL MOUSE
+        ========================= */
+
+        .imagenfut img:hover{
+
+            transform: scale(1.05);
+
+        }
+
+
+        /* =========================
+           BOTÓN SÍGUENOS AQUÍ
+        ========================= */
+
+        .seguir-seccion{
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 35px 20px 45px;
+
+            background-color: white;
+
+        }
+
+
+        .boton-seguir{
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            padding: 15px 35px;
+
+            background: linear-gradient(
+                135deg,
+                rgb(18, 102, 22),
+                rgb(31, 145, 45)
+            );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            border-radius: 50px;
+
+            box-shadow: 0 8px 20px rgba(18, 102, 22, 0.28);
+
+            transition: all 0.3s ease;
+
+            border: 2px solid transparent;
+
+        }
+
+
+        .boton-seguir::before{
+
+            content: "★";
+
+            font-size: 18px;
+
+        }
+
+
+        .boton-seguir:hover{
+
+            transform: translateY(-4px) scale(1.03);
+
+            box-shadow: 0 12px 28px rgba(18, 102, 22, 0.35);
+
+            background: white;
+
+            color: rgb(18, 102, 22);
+
+            border-color: rgb(18, 102, 22);
+
+        }
+
+
+        .boton-seguir:active{
+
+            transform: scale(0.98);
+
+        }
+
+
+        /* =========================
+           DISEÑO PARA CELULARES
+        ========================= */
+
+        @media (max-width: 768px){
+
+            body{
+
+                padding: 0;
+
+            }
+
+
+            .Contenedor{
+
+                height: auto;
+
+                min-height: 330px;
+
+                flex-direction: column;
+
+                gap: 5px;
+
+                padding: 25px 15px;
+
+                text-align: center;
+
+            }
+
+
+            .imagen:first-child img{
+
+                width: 120px;
+
+                height: 120px;
+
+            }
+
+
+            .Contenedor .imagen:last-child img{
+
+                width: 150px;
+
+                height: 100px;
+
+            }
+
+
+            .texto{
+
+                max-width: 100%;
+
+                order: 2;
+
+            }
+
+
+            .texto h1{
+
+                font-size: 25px;
+
+                margin: 8px 5px;
+
+            }
+
+
+            .texto h2{
+
+                font-size: 22px;
+
+                margin: 8px 5px;
+
+            }
+
+
+            .Contenedor .imagen:first-child{
+
+                order: 1;
+
+            }
+
+
+            .Contenedor .imagen:last-child{
+
+                order: 3;
+
+            }
+
+
+            .carrusel{
+
+                padding: 18px 12px;
+
+            }
+
+
+            .imagenfut{
+
+                width: 280px;
+
+                height: 230px;
+
+                margin-right: 12px;
+
+            }
+
+
+            .seguir-seccion{
+
+                padding: 28px 15px 35px;
+
+            }
+
+
+            .boton-seguir{
+
+                width: 90%;
+
+                max-width: 320px;
+
+                padding: 14px 24px;
+
+                font-size: 17px;
+
+            }
+
+        }
+
+
+        /* =========================
+           CELULARES PEQUEÑOS
+        ========================= */
+
+        @media (max-width: 400px){
+
+            .Contenedor{
+
+                min-height: 300px;
+
+            }
+
+
+            .texto h1{
+
+                font-size: 22px;
+
+            }
+
+
+            .texto h2{
+
+                font-size: 19px;
+
+            }
+
+
+            .imagenfut{
+
+                width: 245px;
+
+                height: 205px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================
+         ENCABEZADO
+    ================================== -->
+
+    <div class="Contenedor">
+
+
+        <!-- LOGO -->
+
+        <div class="imagen">
+
+            <img
+                src="Logo IRPP 2024 - Sin Fondo.png"
+                alt="Logo del Instituto"
+                width="200"
+                height="200"
+            >
+
+        </div>
+
+
+        <!-- TEXTO -->
+
+        <div class="texto">
+
+            <h1>
+                Instituto Oficial Técnico Rafael Pineda Ponce
+            </h1>
+
+            <h2>
+                Campeonato de Fútbol 2026
+            </h2>
+
+        </div>
+
+
+        <!-- BALÓN -->
+
+        <div class="imagen">
+
+            <img
+                src="balon sin fondo.png"
+                alt="Balón de fútbol"
+                width="300"
+                height="200"
+            >
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================
+         CARRUSEL DE FOTOS
+    ================================== -->
+
+    <div class="carrusel">
+
+
+        <div class="carrusel-contenedor">
+
+
+            <!-- FOTO 1 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto1.jpg"
+                    alt="Foto del campeonato 1"
+                >
+
+            </div>
+
+
+            <!-- FOTO 2 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto2.jpg"
+                    alt="Foto del campeonato 2"
+                >
+
+            </div>
+
+
+            <!-- FOTO 3 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto3.jpg"
+                    alt="Foto del campeonato 3"
+                >
+
+            </div>
+
+
+            <!-- FOTO 4 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto4.jpg"
+                    alt="Foto del campeonato 4"
+                >
+
+            </div>
+
+
+            <!-- FOTO 5 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto5.jpg"
+                    alt="Foto del campeonato 5"
+                >
+
+            </div>
+
+
+            <!-- FOTO 6 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto6.jpg"
+                    alt="Foto del campeonato 6"
+                >
+
+            </div>
+
+
+            <!-- FOTO 7 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto7.jpg"
+                    alt="Foto del campeonato 7"
+                >
+
+            </div>
+
+
+            <!-- FOTO 8 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto8.jpg"
+                    alt="Foto del campeonato 8"
+                >
+
+            </div>
+
+
+            <!-- FOTO 9 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto9.jpg"
+                    alt="Foto del campeonato 9"
+                >
+
+            </div>
+
+
+            <!-- FOTO 10 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto10.jpg"
+                    alt="Foto del campeonato 10"
+                >
+
+            </div>
+
+
+            <!-- FOTO 11 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto11.jpg"
+                    alt="Foto del campeonato 11"
+                >
+
+            </div>
+
+
+            <!-- FOTO 12 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto12.jpg"
+                    alt="Foto del campeonato 12"
+                >
+
+            </div>
+
+
+            <!-- FOTO 13 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto13.jpg"
+                    alt="Foto del campeonato 13"
+                >
+
+            </div>
+
+
+            <!-- FOTO 14 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto14.jpg"
+                    alt="Foto del campeonato 14"
+                >
+
+            </div>
+
+
+            <!-- FOTO 15 -->
+
+            <div class="imagenfut">
+
+                <img
+                    src="futfoto15.jpg"
+                    alt="Foto del campeonato 15"
+                >
+
+            </div>
+
+
+
+            <!-- =================================
+                 COPIA DE LAS FOTOS
+                 PARA HACER EL CARRUSEL INFINITO
+            ================================== -->
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto1.jpg" alt="Foto del campeonato 1">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto2.jpg" alt="Foto del campeonato 2">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto3.jpg" alt="Foto del campeonato 3">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto4.jpg" alt="Foto del campeonato 4">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto5.jpg" alt="Foto del campeonato 5">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto6.jpg" alt="Foto del campeonato 6">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto7.jpg" alt="Foto del campeonato 7">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto8.jpg" alt="Foto del campeonato 8">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto9.jpg" alt="Foto del campeonato 9">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto10.jpg" alt="Foto del campeonato 10">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto11.jpg" alt="Foto del campeonato 11">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto12.jpg" alt="Foto del campeonato 12">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto13.jpg" alt="Foto del campeonato 13">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto14.jpg" alt="Foto del campeonato 14">
+
+            </div>
+
+
+            <div class="imagenfut">
+
+                <img src="futfoto15.jpg" alt="Foto del campeonato 15">
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         BOTÓN DE ENLACE
+    ================================== -->
+
+    <div class="seguir-seccion">
+
+        <!--
+            CAMBIA EL ENLACE DE ABAJO
+            POR TU URL DE INSTAGRAM,
+            FACEBOOK, TIKTOK, ETC.
+        -->
+
+        <a
+            class="boton-seguir"
+
+            href="https://www.facebook.com/share/1EbQzELE5a/"
+
+            target="_blank"
+
+            rel="noopener noreferrer"
+        >
+
+            Síguenos aquí
+
+        </a>
+
+    </div>
+
+
+</body>
+
+</html>
